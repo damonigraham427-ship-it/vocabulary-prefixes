@@ -26,10 +26,12 @@
 <section class="pamphlet-page active" data-page="environment" id="page-environment" role="tabpanel" aria-label="Vocabulary">
   <div class="environment" data-environment="vocabulary">
 <h2>Prefixes and combining forms</h2>
+<details class="emt-tab" id="baseline-reference">
+<summary><span class="plus" aria-hidden="true">+</span> Baseline</summary>
 <label for="baseline-search">Find a term or definition</label>
 <input id="baseline-search" type="search" placeholder="Search all entries" style="display:block;box-sizing:border-box;width:100%;margin:.25rem 0 .7rem;padding:.5rem">
 <p id="baseline-count" aria-live="polite">30 entries</p>
-<table class="baseline-table" aria-label="Prefixes and combining forms"><thead><tr><th scope="col">Worksheet entry</th><th scope="col">Medical or EMS meaning</th></tr></thead><tbody>
+<details class="emt-step baseline-group" id="baseline-group-0"><summary><span class="plus" aria-hidden="true">+</span> Prefixes and combining forms (30)</summary><table class="baseline-table" aria-label="Prefixes and combining forms"><thead><tr><th scope="col">Worksheet entry</th><th scope="col">Medical or EMS meaning</th></tr></thead><tbody>
 <tr><th scope="row">a-</th><td>Without or lacking; for example, apnea means absent breathing.</td></tr>
 <tr><th scope="row">angio-</th><td>A vessel, usually a blood vessel; for example, angiography images blood vessels.</td></tr>
 <tr><th scope="row">brady-</th><td>Unusually slow; for example, bradycardia is a slow heart rate.</td></tr>
@@ -60,20 +62,33 @@
 <tr><th scope="row">leuk-</th><td>White; a leukocyte is a white blood cell.</td></tr>
 <tr><th scope="row">erythr/o-</th><td>Red; an erythrocyte is a red blood cell.</td></tr>
 <tr><th scope="row">melan/o-</th><td>Black or dark; relates to dark pigment, as in melanin.</td></tr>
-</tbody></table>
+</tbody></table></details>
+</details>
 <script>
 (function () {
   var search = document.getElementById('baseline-search');
+  var groups = document.querySelectorAll('#baseline-reference .baseline-group');
   var count = document.getElementById('baseline-count');
-  var rows = document.querySelectorAll('.baseline-table tbody tr');
+  var expandedBeforeSearch = null;
   search.addEventListener('input', function () {
     var query = search.value.trim().toLowerCase();
     var total = 0;
-    rows.forEach(function (row) {
-      var visible = row.textContent.toLowerCase().includes(query);
-      row.hidden = !visible;
-      if (visible) total++;
+    if (query && !expandedBeforeSearch) {
+      expandedBeforeSearch = Array.from(groups, function (group) { return group.open; });
+    }
+    groups.forEach(function (group, i) {
+      var matches = 0;
+      group.querySelectorAll('tbody tr').forEach(function (row) {
+        var visible = row.textContent.toLowerCase().includes(query);
+        row.hidden = !visible;
+        if (visible) matches++;
+      });
+      group.hidden = !matches;
+      if (query) group.open = !!matches;
+      else if (expandedBeforeSearch) group.open = expandedBeforeSearch[i];
+      total += matches;
     });
+    if (!query) expandedBeforeSearch = null;
     count.textContent = total + (total === 1 ? ' entry' : ' entries');
   });
 })();

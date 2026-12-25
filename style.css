@@ -69,3 +69,5 @@ details.emt-step summary { cursor: pointer; font-weight: 600; }
 #prefix-practice .prefix-row h4 { margin:.25rem 0; }
 #prefix-practice textarea { box-sizing:border-box; display:block; width:100%; min-height:5rem; font:inherit; }
 #prefix-practice [hidden] { display:none; }
+
+#prefix-practice .prefix-check { margin-top:.45rem; }
